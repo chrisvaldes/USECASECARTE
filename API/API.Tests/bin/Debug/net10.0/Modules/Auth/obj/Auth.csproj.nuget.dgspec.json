@@ -1,7 +1,7 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj": {}
+    "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj": {}
   },
   "projects": {
     "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Authorization\\Authorization.csproj": {
@@ -363,14 +363,14 @@
         }
       }
     },
-    "c:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj": {
+    "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
+        "projectUniqueName": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
         "projectName": "Auth",
-        "projectPath": "c:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
+        "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
         "packagesPath": "C:\\Users\\Valdes FEUTSEU\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\obj\\",
+        "outputPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
