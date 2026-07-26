@@ -1585,6 +1585,130 @@
         "build": {
           "buildTransitive/net8.0/_._": {}
         }
+      },
+      "Auth/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Authorization": "1.0.0",
+          "Microsoft.IdentityModel.Tokens": "8.16.0",
+          "Settings": "1.0.0",
+          "System.DirectoryServices": "10.0.5",
+          "System.DirectoryServices.Protocols": "10.0.5",
+          "System.IdentityModel.Tokens.Jwt": "8.16.0",
+          "Users": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Auth.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Auth.dll": {}
+        }
+      },
+      "Authorization/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "EPPlus": "8.5.0",
+          "Users": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Authorization.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Authorization.dll": {}
+        }
+      },
+      "Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Shared": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Domain.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      },
+      "Infrastructure/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Auth": "1.0.0",
+          "Authorization": "1.0.0",
+          "Domain": "1.0.0",
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.9",
+          "Microsoft.EntityFrameworkCore": "10.0.9",
+          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.9",
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.2",
+          "Organigramme": "1.0.0",
+          "Settings": "1.0.0",
+          "System.DirectoryServices": "10.0.5",
+          "System.DirectoryServices.Protocols": "10.0.5",
+          "Users": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Infrastructure.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Infrastructure.dll": {}
+        }
+      },
+      "Organigramme/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Shared": "1.0.0",
+          "Users": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Organigramme.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Organigramme.dll": {}
+        }
+      },
+      "Settings/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Shared": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Settings.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Settings.dll": {}
+        }
+      },
+      "Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Shared.dll": {}
+        }
+      },
+      "Users/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.9",
+          "Shared": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Users.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Users.dll": {}
+        }
       }
     }
   },
@@ -4304,13 +4428,55 @@
         "system.security.cryptography.protecteddata.nuspec",
         "useSharedDesignerContext.txt"
       ]
+    },
+    "Auth/1.0.0": {
+      "type": "project",
+      "path": "Modules/Auth/Auth.csproj",
+      "msbuildProject": "Modules/Auth/Auth.csproj"
+    },
+    "Authorization/1.0.0": {
+      "type": "project",
+      "path": "Modules/Authorization/Authorization.csproj",
+      "msbuildProject": "Modules/Authorization/Authorization.csproj"
+    },
+    "Domain/1.0.0": {
+      "type": "project",
+      "path": "Domain/Domain.csproj",
+      "msbuildProject": "Domain/Domain.csproj"
+    },
+    "Infrastructure/1.0.0": {
+      "type": "project",
+      "path": "Infrastructure/Infrastructure.csproj",
+      "msbuildProject": "Infrastructure/Infrastructure.csproj"
+    },
+    "Organigramme/1.0.0": {
+      "type": "project",
+      "path": "Modules/Organigramme/Organigramme.csproj",
+      "msbuildProject": "Modules/Organigramme/Organigramme.csproj"
+    },
+    "Settings/1.0.0": {
+      "type": "project",
+      "path": "Modules/Settings/Settings.csproj",
+      "msbuildProject": "Modules/Settings/Settings.csproj"
+    },
+    "Shared/1.0.0": {
+      "type": "project",
+      "path": "Modules/Shared/Shared.csproj",
+      "msbuildProject": "Modules/Shared/Shared.csproj"
+    },
+    "Users/1.0.0": {
+      "type": "project",
+      "path": "Modules/Users/Users.csproj",
+      "msbuildProject": "Modules/Users/Users.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "Domain >= 1.0.0",
       "EFCore.BulkExtensions >= 10.0.1",
       "EPPlus >= 8.5.0",
       "EPPlus.Interfaces >= 8.4.0",
+      "Infrastructure >= 1.0.0",
       "Microsoft.AspNetCore.Authentication.JwtBearer >= 10.0.9",
       "Microsoft.AspNetCore.Identity.EntityFrameworkCore >= 10.0.9",
       "Microsoft.AspNetCore.OpenApi >= 10.0.9",
@@ -4356,7 +4522,14 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Domain\\Domain.csproj": {
+              "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Domain\\Domain.csproj"
+            },
+            "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Infrastructure\\Infrastructure.csproj": {
+              "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Infrastructure\\Infrastructure.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

@@ -1,0 +1,12 @@
+C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\bin\Debug\net10.0\Shared.deps.json
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\bin\Debug\net10.0\Shared.dll
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\bin\Debug\net10.0\Shared.pdb
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\obj\Debug\net10.0\Shared.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\obj\Debug\net10.0\Shared.AssemblyInfoInputs.cache
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\obj\Debug\net10.0\Shared.AssemblyInfo.cs
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\obj\Debug\net10.0\Shared.csproj.CoreCompileInputs.cache
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\obj\Debug\net10.0\Shared.sourcelink.json
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\obj\Debug\net10.0\Shared.dll
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\obj\Debug\net10.0\refint\Shared.dll
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\obj\Debug\net10.0\Shared.pdb
+C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Shared\obj\Debug\net10.0\ref\Shared.dll

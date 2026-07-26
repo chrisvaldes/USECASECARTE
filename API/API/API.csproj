@@ -1,3 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
@@ -5,6 +6,21 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Domain\**\*.cs" />
+    <Compile Remove="Domain\**\obj\**\*.cs" />
+    <Compile Remove="Infrastructure\**\*.cs" />
+    <Compile Remove="Infrastructure\**\obj\**\*.cs" />
+    <Compile Remove="Modules\**\*.cs" />
+    <Compile Remove="Modules\**\obj\**\*.cs" />
+    <EmbeddedResource Remove="Domain\**\*" />
+    <EmbeddedResource Remove="Infrastructure\**\*" />
+    <EmbeddedResource Remove="Modules\**\*" />
+    <None Remove="Domain\**\*" />
+    <None Remove="Infrastructure\**\*" />
+    <None Remove="Modules\**\*" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="EFCore.BulkExtensions" Version="10.0.1" />
@@ -24,6 +40,11 @@
     <PackageReference Include="System.DirectoryServices.AccountManagement" Version="10.0.9" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.16.0" />
     <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.16.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Domain\Domain.csproj" />
+    <ProjectReference Include="Infrastructure\Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

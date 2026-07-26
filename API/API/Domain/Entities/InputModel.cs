@@ -1,4 +1,6 @@
 
+using Microsoft.AspNetCore.Http;
+
 namespace API.Domain.Entities
 {
 

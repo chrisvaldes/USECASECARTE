@@ -1,0 +1,16 @@
+C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\bin\Debug\net10.0\Settings.deps.json
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\bin\Debug\net10.0\Settings.dll
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\bin\Debug\net10.0\Settings.pdb
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\bin\Debug\net10.0\Shared.dll
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\bin\Debug\net10.0\Shared.pdb
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\obj\Debug\net10.0\Settings.csproj.AssemblyReference.cache
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\obj\Debug\net10.0\Settings.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\obj\Debug\net10.0\Settings.AssemblyInfoInputs.cache
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\obj\Debug\net10.0\Settings.AssemblyInfo.cs
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\obj\Debug\net10.0\Settings.csproj.CoreCompileInputs.cache
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\obj\Debug\net10.0\Settings.sourcelink.json
+C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\obj\Debug\net10.0\Settings.csproj.Up2Date
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\obj\Debug\net10.0\Settings.dll
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\obj\Debug\net10.0\refint\Settings.dll
+c:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\obj\Debug\net10.0\Settings.pdb
+C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\API\API\Modules\Settings\obj\Debug\net10.0\ref\Settings.dll
