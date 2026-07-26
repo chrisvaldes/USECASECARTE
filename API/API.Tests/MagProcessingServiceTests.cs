@@ -4,8 +4,10 @@ using API.Application.Services;
 using API.Application.Services.IServices;
 using API.Constantes;
 using API.Domain.Entities;
+using API.Hubs;
 using Infrastructure.Persistence;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -25,6 +27,7 @@ namespace API.Tests
         private readonly Mock<IComptesDebiteRedevCarteRepository> _comptesDebiteRedevCarteRepositoryMock;
         private readonly Mock<IEmailService> _emailServiceMock;
         private readonly Mock<MagProcessingHelper> _helperMock;
+        private readonly Mock<IHubContext<ProgressHub>> _hubContextMock;
         private readonly MagProcessingService _service;
         private readonly DbContextOptions<ApplicationDbContext> _dbContextOptions;
 
@@ -37,6 +40,7 @@ namespace API.Tests
             _comptesOuvertRepositoryMock = new Mock<IComptesOuvertRepository>();
             _comptesDebiteRedevCarteRepositoryMock = new Mock<IComptesDebiteRedevCarteRepository>();
             _emailServiceMock = new Mock<IEmailService>();
+            _hubContextMock = new Mock<IHubContext<ProgressHub>>();
 
             // InMemory Database pour éviter la vraie base
             _dbContextOptions = new DbContextOptionsBuilder<ApplicationDbContext>()
@@ -57,7 +61,8 @@ namespace API.Tests
                 _emailServiceMock.Object,
                 _comptesOuvertRepositoryMock.Object,
                 _comptesDebiteRedevCarteRepositoryMock.Object,
-                _helperMock.Object
+                _helperMock.Object,
+                _hubContextMock.Object
             );
         }
 
