@@ -370,3 +370,6 @@ C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\Use Case Carte\Use Cas
 C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\Use Case Carte\Use Case Carte\obj\Debug\net10.0\Use_Case_Carte.pdb
 C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\Use Case Carte\Use Case Carte\obj\Debug\net10.0\Use Case Carte.genruntimeconfig.cache
 C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\Use Case Carte\Use Case Carte\obj\Debug\net10.0\ref\Use_Case_Carte.dll
+C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\Use Case Carte\Use Case Carte\bin\Debug\net10.0\Microsoft.AspNetCore.Http.Connections.Client.dll
+C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\Use Case Carte\Use Case Carte\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.dll
+C:\Users\Valdes FEUTSEU\Desktop\MAFFO\projet\USECASECARTE\Use Case Carte\Use Case Carte\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.Core.dll

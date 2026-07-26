@@ -24,4 +24,6 @@ public class InputModel
     public IBrowserFile DateLastSouPackEchu { get; set; }
 
     public IBrowserFile AccountHisDebiteByRedevCard { get; set; }
+
+    public string? ProcessingId { get; set; }
 }

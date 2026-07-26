@@ -78,7 +78,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "Le package 'Newtonsoft.Json' 9.0.1 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-5crp-9r3c-p9vr.",
+      "message": "Package 'Newtonsoft.Json' 9.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-5crp-9r3c-p9vr",
       "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
@@ -90,7 +90,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-23rf-6693-g89p.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-23rf-6693-g89p",
       "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
@@ -102,7 +102,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-37gx-xxp4-5rgx.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-37gx-xxp4-5rgx",
       "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
@@ -114,7 +114,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-8q5v-6pqq-x66h.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-8q5v-6pqq-x66h",
       "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
@@ -126,7 +126,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-cvvh-rhrc-wg4q.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-cvvh-rhrc-wg4q",
       "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
@@ -138,7 +138,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-g8r8-53c2-pm3f.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-g8r8-53c2-pm3f",
       "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
@@ -150,7 +150,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-mmjf-rqrv-855v.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-mmjf-rqrv-855v",
       "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
@@ -162,7 +162,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-w3x6-4m5h-cxqf.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-w3x6-4m5h-cxqf",
       "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Auth\\Auth.csproj",

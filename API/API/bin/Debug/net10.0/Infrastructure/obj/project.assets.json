@@ -6192,7 +6192,7 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-23rf-6693-g89p.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-23rf-6693-g89p",
       "libraryId": "System.Security.Cryptography.Xml",
       "targetGraphs": [
         "net10.0"
@@ -6202,7 +6202,7 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-37gx-xxp4-5rgx.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-37gx-xxp4-5rgx",
       "libraryId": "System.Security.Cryptography.Xml",
       "targetGraphs": [
         "net10.0"
@@ -6212,7 +6212,7 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-8q5v-6pqq-x66h.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-8q5v-6pqq-x66h",
       "libraryId": "System.Security.Cryptography.Xml",
       "targetGraphs": [
         "net10.0"
@@ -6222,7 +6222,7 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-cvvh-rhrc-wg4q.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-cvvh-rhrc-wg4q",
       "libraryId": "System.Security.Cryptography.Xml",
       "targetGraphs": [
         "net10.0"
@@ -6232,7 +6232,7 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-g8r8-53c2-pm3f.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-g8r8-53c2-pm3f",
       "libraryId": "System.Security.Cryptography.Xml",
       "targetGraphs": [
         "net10.0"
@@ -6242,7 +6242,7 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-mmjf-rqrv-855v.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-mmjf-rqrv-855v",
       "libraryId": "System.Security.Cryptography.Xml",
       "targetGraphs": [
         "net10.0"
@@ -6252,7 +6252,7 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "Le package 'System.Security.Cryptography.Xml' 10.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-w3x6-4m5h-cxqf.",
+      "message": "Package 'System.Security.Cryptography.Xml' 10.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-w3x6-4m5h-cxqf",
       "libraryId": "System.Security.Cryptography.Xml",
       "targetGraphs": [
         "net10.0"

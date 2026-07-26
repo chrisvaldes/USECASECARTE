@@ -86,7 +86,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "Le package 'Microsoft.OpenApi' 2.0.0 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc.",
+      "message": "Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
       "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\API.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\API.csproj",

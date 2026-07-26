@@ -436,10 +436,7 @@ namespace SYSGES_MAGs.Helpers
                             }
 
                             DateTimeOffset ddsou = resultat.Ddsou;
-
-                            // DEBUG
-                            Console.WriteLine(ddsou);
-
+ 
                             // si le client à plus d'une carte, au moins une carte correspond au package.
                             // cas 1 : si la période de début est supérieur a la date de début de souscription au package
                             // MAG = sum(min(T,Tci)*PUci - Max(Min(Tpkg, Tcjpkg))*PUcj

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "+tMWHwNam8Y=",
+  "dgSpecHash": "nn8FYwu+la8=",
   "success": true,
   "projectFilePath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\Use Case Carte\\Use Case Carte\\Use Case Carte.csproj",
   "expectedPackageFiles": [
@@ -9,6 +9,9 @@
     "C:\\Users\\Valdes FEUTSEU\\.nuget\\packages\\blazorjwt.core\\0.1.3\\blazorjwt.core.0.1.3.nupkg.sha512",
     "C:\\Users\\Valdes FEUTSEU\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.9\\microsoft.aspnetcore.app.internal.assets.10.0.9.nupkg.sha512",
     "C:\\Users\\Valdes FEUTSEU\\.nuget\\packages\\microsoft.aspnetcore.components.webassembly.authentication\\6.0.5\\microsoft.aspnetcore.components.webassembly.authentication.6.0.5.nupkg.sha512",
+    "C:\\Users\\Valdes FEUTSEU\\.nuget\\packages\\microsoft.aspnetcore.http.connections.client\\10.0.9\\microsoft.aspnetcore.http.connections.client.10.0.9.nupkg.sha512",
+    "C:\\Users\\Valdes FEUTSEU\\.nuget\\packages\\microsoft.aspnetcore.signalr.client\\10.0.9\\microsoft.aspnetcore.signalr.client.10.0.9.nupkg.sha512",
+    "C:\\Users\\Valdes FEUTSEU\\.nuget\\packages\\microsoft.aspnetcore.signalr.client.core\\10.0.9\\microsoft.aspnetcore.signalr.client.core.10.0.9.nupkg.sha512",
     "C:\\Users\\Valdes FEUTSEU\\.nuget\\packages\\mudblazor\\9.7.0\\mudblazor.9.7.0.nupkg.sha512"
   ],
   "logs": []

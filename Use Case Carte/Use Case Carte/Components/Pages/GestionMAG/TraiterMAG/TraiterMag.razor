@@ -1,21 +1,56 @@
 @inherits ProtectedPageBase
+@implements IAsyncDisposable
 @rendermode @(new InteractiveServerRenderMode(prerender: false))
 @page "/MAG/nouveau-mag"
 
 <Toast />
 <div>
-    <SharedHeader PreviousPage="Gestion du MAG" CurrentPage="Nouveau MAG" OnCancel="OnCancel"/>
+    <SharedHeader PreviousPage="Gestion du MAG" CurrentPage="Nouveau MAG" OnCancel="OnCancel" />
 </div>
 
 <div class="row align-items-center justify-content-center">
     <div class="col-xxl-10 col-xl-12">
+
+        @* Barre de progression pendant le traitement *@
+        @if (IsProcessing)
+        {
+            <div class="card custom-card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="card-title mb-0">Traitement en cours...</h6>
+                        <span class="badge @(ProgressPercent >= 100 ? "bg-success" : "bg-primary") fs-6">
+                            @ProgressPercent%
+                        </span>
+                    </div>
+
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar @ProgressColor progress-bar-striped progress-bar-animated"
+                             role="progressbar"
+                             style="width: @(ProgressPercent)%;"
+                             aria-valuenow="@ProgressPercent"
+                             aria-valuemin="0"
+                             aria-valuemax="100">
+                            @ProgressPercent%
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <small class="text-muted">
+                            <i class="ri-loader-2-line ri-spin me-1"></i>
+                            @ProgressMessage
+                        </small>
+                    </div>
+                </div>
+            </div>
+        }
+
         <div class="card custom-card">
             <div class="card-header">
-                <div class="card-title">Create NFT</div>
+                <div class="card-title">Nouveau Traitement MAG</div>
             </div>
-            <div class=" card-body ">
+            <div class="card-body">
 
-                <EditForm FormName="typeMagForm" Model="@InputModel" 
+                <EditForm FormName="typeMagForm" Model="@InputModel"
                           OnValidSubmit="Traiter">
 
                     <div class="row gy-3">
@@ -26,7 +61,7 @@
                                 Type de MAG <span class="text-danger">*</span>
                             </label>
 
-                            <InputSelect @bind-Value="InputModel.TypeMag" class="form-select">
+                            <InputSelect @bind-Value="InputModel.TypeMag" class="form-select" disabled="@IsProcessing">
                                 <option disabled selected>Selectionnez un type de MAG</option>
                                 <option value="CL_AV_PACK">Client avec plus d'une carte</option>
                             </InputSelect>
@@ -38,7 +73,7 @@
                                 Période début <span class="text-danger">*</span>
                             </label>
 
-                            <InputDate @bind-Value="InputModel.StartPeriod" class="form-control" />
+                            <InputDate @bind-Value="InputModel.StartPeriod" class="form-control" disabled="@IsProcessing" />
                         </div>
 
                         <div class="col-md-6">
@@ -46,7 +81,7 @@
                                 Période fin <span class="text-danger">*</span>
                             </label>
 
-                            <InputDate @bind-Value="InputModel.EndPeriod" class="form-control" />
+                            <InputDate @bind-Value="InputModel.EndPeriod" class="form-control" disabled="@IsProcessing" />
                         </div>
 
                         <!-- Apprint -->
@@ -55,7 +90,7 @@
                                 Fichier Apprint <span class="text-danger">*</span>
                             </label>
 
-                            <InputFile   OnChange="@(e => OnFileSelected(e, nameof(InputModel.Apprint)))" class="form-control" />
+                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.Apprint)))" class="form-control" disabled="@IsProcessing" />
                         </div>
 
                         <!-- Comptes -->
@@ -64,7 +99,7 @@
                                 Fichier compte ouvert <span class="text-danger">*</span>
                             </label>
 
-                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.OpenAccount)))" class="form-control" />
+                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.OpenAccount)))" class="form-control" disabled="@IsProcessing" />
                         </div>
 
                         <div class="col-md-6">
@@ -72,7 +107,7 @@
                                 Fichier compte actif <span class="text-danger">*</span>
                             </label>
 
-                            <InputFile  OnChange="@(e => OnFileSelected(e, nameof(InputModel.ActiveAccount)))" class="form-control" />
+                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.ActiveAccount)))" class="form-control" disabled="@IsProcessing" />
                         </div>
 
                         <!-- Package -->
@@ -81,7 +116,7 @@
                                 Package actif <span class="text-danger">*</span>
                             </label>
 
-                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.ActivePackage)))" class="form-control" />
+                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.ActivePackage)))" class="form-control" disabled="@IsProcessing" />
                         </div>
 
                         <!-- Contentieux -->
@@ -90,7 +125,7 @@
                                 Comptes en contentieux <span class="text-danger">*</span>
                             </label>
 
-                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.CtxAccount)))" class="form-control" />
+                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.CtxAccount)))" class="form-control" disabled="@IsProcessing" />
                         </div>
 
                         <div class="col-md-6">
@@ -99,7 +134,7 @@
                                 <span class="text-danger">*</span>
                             </label>
 
-                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.DateLastSouPackEchu)))" class="form-control" />
+                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.DateLastSouPackEchu)))" class="form-control" disabled="@IsProcessing" />
                         </div>
 
                         <!-- Redevance -->
@@ -109,19 +144,23 @@
                                 <span class="text-danger">*</span>
                             </label>
 
-                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.AccountHisDebiteByRedevCard)))" class="form-control" />
+                            <InputFile OnChange="@(e => OnFileSelected(e, nameof(InputModel.AccountHisDebiteByRedevCard)))" class="form-control" disabled="@IsProcessing" />
                         </div>
 
                     </div>
 
-                    <div class="card-footer d-flex justify-content-end mt-4">
+                    <div class="card-footer d-flex justify-content-end mt-4 px-0">
 
-                        <button type="button" class="btn btn-primary me-2" @onclick="OnCancel">
+                        <button type="button" class="btn btn-primary me-2" @onclick="OnCancel" disabled="@IsProcessing">
                             Annuler
                         </button>
 
-                        <button type="submit" class="btn btn-success">
-                            Lancer le traitement
+                        <button type="submit" class="btn btn-success" disabled="@IsProcessing">
+                            @if (IsProcessing)
+                            {
+                                <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                            }
+                            @(IsProcessing ? "Traitement..." : "Lancer le traitement")
                         </button>
 
                     </div>
@@ -132,4 +171,5 @@
         </div>
     </div>
 </div>
+ 
  

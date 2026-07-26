@@ -28,6 +28,7 @@ using Settings.Application.Interfaces;
 using SYSGES_MAGs.Helpers;
 using Users.DependencyInjection;
 using Users.Domain.Entities;
+using API.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,6 +36,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+
+builder.Services.AddSignalR();
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddAuthorization();
@@ -260,6 +263,7 @@ app.UseAuthorization();
 #region Endpoints
 
 app.MapControllers();
+app.MapHub<API.Hubs.ProgressHub>("/progressHub");
 
 #endregion
 

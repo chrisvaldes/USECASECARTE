@@ -3,7 +3,9 @@ using API.Application.DTO;
 using API.Application.Repository.IRepository;
 using API.Application.Services.IServices;
 using API.Domain.Entities;
+using API.Hubs;
 using Infrastructure.Persistence;
+using Microsoft.AspNetCore.SignalR;
 using SYSGES_MAGs.Helpers;
 
 namespace API.Application.Services
@@ -18,6 +20,7 @@ namespace API.Application.Services
         private readonly IComptesDebiteRedevCarteRepository _comptesDebiteRedevCarteRepository;
         private readonly ApplicationDbContext _dbContext;
         private readonly IEmailService _emailService;
+        private readonly IHubContext<ProgressHub> _hubContext;
 
         private readonly MagProcessingHelper _magProcessingHelper;
 
@@ -32,7 +35,8 @@ namespace API.Application.Services
             IEmailService emailService,
             IComptesOuvertRepository comptesOuvertRepository,
             IComptesDebiteRedevCarteRepository comptesDebiteRedevCarteRepository,
-            MagProcessingHelper magProcessingHelper
+            MagProcessingHelper magProcessingHelper,
+            IHubContext<ProgressHub> hubContext
         )
         {
             _logger = logger;
@@ -44,10 +48,28 @@ namespace API.Application.Services
             _comptesOuvertRepository = comptesOuvertRepository;
             _comptesDebiteRedevCarteRepository = comptesDebiteRedevCarteRepository;
             _magProcessingHelper = magProcessingHelper;
+            _hubContext = hubContext;
         }
 
-         public async Task<ApiResponse<bool>> ProcessTxtExcelFiles(InputModel inputModel)
+        private async Task SendProgress(string processingId, int percent, string message)
         {
+            try
+            {
+                await _hubContext.Clients.Group(processingId).SendAsync("ReceiveProgress", new
+                {
+                    Percent = percent,
+                    Message = message
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Erreur envoi progression SignalR");
+            }
+        }
+
+        public async Task<ApiResponse<bool>> ProcessTxtExcelFiles(InputModel inputModel)
+        {
+            var processingId = inputModel.ProcessingId ?? Guid.NewGuid().ToString();
             Dictionary<string, ComptesActifsResponse> comptesActifs = new();
             List<ComptesOuvert> comptesOuverts = new();
             Dictionary<string, ComptesCtxResponse> comptesCtx = new();
@@ -67,6 +89,10 @@ namespace API.Application.Services
 
             try
             {
+                // ÉTAPE 0 : Validation (5%)
+                await SendProgress(processingId, 0, "Début du traitement MAG...");
+                await SendProgress(processingId, 2, "Validation des paramètres...");
+
                 // La période d'étude doit être au minimum 1 mois, et la période de fin d'étude doit être > au début d'étude
                 var dureePeriode = _magProcessingHelper.NombreMois(
                     inputModel.StartPeriod,
@@ -94,13 +120,19 @@ namespace API.Application.Services
 
                 if (existTypeMag != null)
                 {
+                    await SendProgress(processingId, 100, "Manque à gagner déjà récupéré sur cette période.");
                     return ApiResponse<bool>.Fail("Manque à gagner déjà récupéré sur la période.");
                 }
 
+                await SendProgress(processingId, 5, "Paramètres validés ✓");
+
+                // ÉTAPE 1 : Lecture des fichiers (5% -> 20%)
                 try
                 {
                     // lecture du fichier apprint — PAS de "using", reader doit survivre à ce bloc
                     reader = new StreamReader(inputModel.Apprint.OpenReadStream());
+
+                    await SendProgress(processingId, 8, "Lecture des fichiers Excel...");
 
                     // lecture des différents fichiers excel : ceux-ci ne sont utilisés
                     // que dans ce bloc, donc "using var" reste correct pour eux.
@@ -117,19 +149,25 @@ namespace API.Application.Services
                         inputModel.AccountHisDebiteByRedevCard
                     );
 
+                    await SendProgress(processingId, 10, "Parsing des fichiers...");
+
                     var worksheetCompteActif = compteActif.Workbook.Worksheets[0];
                     comptesActifs = _magProcessingHelper.GetComptesActifs(worksheetCompteActif);
+                    _logger.LogInformation("✓ Comptes actifs chargés: {Count}", comptesActifs.Count);
 
                     var worksheetCompteCtx = compteCtx.Workbook.Worksheets[0];
                     comptesCtx = _magProcessingHelper.GetComptesCtx(worksheetCompteCtx);
+                    _logger.LogInformation("✓ Comptes contentieux chargés: {Count}", comptesCtx.Count);
 
                     var worksheetCompteOuvert = compteOuvert.Workbook.Worksheets[0];
                     comptesOuverts = _magProcessingHelper.GetComptesOuvert(worksheetCompteOuvert);
+                    _logger.LogInformation("✓ Comptes ouverts chargés: {Count}", comptesOuverts.Count);
 
                     var worksheetDsouPackEchu = dateDerniereSouPackEchu.Workbook.Worksheets[0];
                     dateDersouPackEchus = _magProcessingHelper.GetDsouPackEchu(
                         worksheetDsouPackEchu
                     );
+                    _logger.LogInformation("✓ Packages échus chargés: {Count}", dateDersouPackEchus.Count);
 
                     var worksheetHistCptDebiteRedev = histCptDebiteParRedevCarte
                         .Workbook
@@ -137,15 +175,20 @@ namespace API.Application.Services
                     histCptDebiteRedevCartes = _magProcessingHelper.GetHistCptDebiteRedevCarte(
                         worksheetHistCptDebiteRedev
                     );
+                    _logger.LogInformation("✓ Historique redevances chargé: {Count}", histCptDebiteRedevCartes.Count);
 
                     var worksheetPackActif = packageActif.Workbook.Worksheets[0];
                     packActifs = _magProcessingHelper.GetPackagesActifs(worksheetPackActif);
+                    _logger.LogInformation("✓ Packages actifs chargés: {Count}", packActifs.Count);
                 }
                 catch (Exception ex)
                 {
                     _logger.LogWarning(ex, "Fichier invalide reçu lors du traitement MAG");
+                    await SendProgress(processingId, 100, $"Erreur fichier invalide: {ex.Message}");
                     return ApiResponse<bool>.Fail(ex.Message);
                 }
+
+                await SendProgress(processingId, 20, "Fichiers chargés et parsés ✓");
 
                 // Conversion des périodes d'étude
                 if (
@@ -157,7 +200,9 @@ namespace API.Application.Services
 
                     try
                     {
-                        // sauvegarde du type de manque à gagner effectué
+                        await SendProgress(processingId, 22, "Sauvegarde du type MAG...");
+
+                        // ÉTAPE 2 : Sauvegarde du type de manque à gagner (20% -> 25%)
                         TypeMag typeMagResult = await _typeMagRepository.SaveTypeMagAsync(
                             new TypeMag
                             {
@@ -222,6 +267,9 @@ namespace API.Application.Services
                             }
                         }
 
+                        await SendProgress(processingId, 25, "Traitement du fichier APPRINT...");
+
+                        // ÉTAPE 3 : Traitement APPRINT (25% -> 45%)
                         clientPlusUneCarte = await _magProcessingHelper.callFuncAsync(
                             comptes,
                             reader,
@@ -231,7 +279,11 @@ namespace API.Application.Services
                             clientPlusUneCarte,
                             comptesDebite
                         );
+                        _logger.LogInformation("✓ Clients avec >1 carte: {Count}", clientPlusUneCarte.Count);
+                        await SendProgress(processingId, 45, $"APPRINT traité ✓ ({clientPlusUneCarte.Count} clients avec plusieurs cartes)");
 
+                        // ÉTAPE 4 : Calcul du manque à gagner (45% -> 80%)
+                        await SendProgress(processingId, 50, "Calcul du manque à gagner...");
                         await _magProcessingHelper.MapClientPlusUneCarte(
                             clientPlusUneCarte,
                             dateDersouPackEchus,
@@ -241,6 +293,8 @@ namespace API.Application.Services
                             typeMagResult,
                             bkmvtis
                         );
+                        _logger.LogInformation("✓ Lignes BKMVTI générées: {Count}", bkmvtis.Count);
+                        await SendProgress(processingId, 80, $"Calcul terminé ✓ ({bkmvtis.Count} lignes générées)");
 
                         var comptesOuvertsEntities = comptesOuverts
                             .Select(c => new ComptesOuvert
@@ -266,23 +320,32 @@ namespace API.Application.Services
                             })
                             .ToList();
 
+                        // ÉTAPE 5 : Sauvegarde en base de données (80% -> 95%)
+                        await SendProgress(processingId, 85, "Sauvegarde en base de données...");
+
                         try
                         {
                             await _bkmvtiRepository.SaveBkmvtiAsync(bkmvtis);
                             await transaction.CommitAsync();
+                            _logger.LogInformation("✓ {Count} lignes BKMVTI sauvegardées avec succès", bkmvtis.Count);
                         }
                         catch (Exception ex)
                         {
                             await transaction.RollbackAsync();
                             _logger.LogError(ex, "Erreur sauvegarde");
+                            await SendProgress(processingId, 100, $"Erreur sauvegarde: {ex.Message}");
                             throw;
                         }
                     }
                     catch (Exception ex)
                     {
+                        await SendProgress(processingId, 100, $"Erreur: {ex.Message}");
                         return ApiResponse<bool>.Fail("Erreur : " + ex.Message);
                     }
                 }
+
+                // ÉTAPE 6 : Terminé (100%)
+                await SendProgress(processingId, 100, "Traitement terminé avec succès ✓");
 
                 return ApiResponse<bool>.SuccessResponse(
                     true,
@@ -292,6 +355,7 @@ namespace API.Application.Services
             catch (Exception ex)
             {
                 _logger.LogInformation("message erreur de traitement. cause : " + ex.Message);
+                await SendProgress(processingId, 100, $"Erreur: {ex.Message}");
                 return ApiResponse<bool>.Fail(
                     "message erreur de traitement. cause : " + ex.Message
                 );

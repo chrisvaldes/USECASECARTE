@@ -1,4 +1,5 @@
 
+
 using Microsoft.AspNetCore.Http;
 
 namespace API.Domain.Entities
@@ -16,5 +17,6 @@ namespace API.Domain.Entities
         public string TypeMag { get; set; } = default!;
         public DateTimeOffset StartPeriod { get; set; } = default!;
         public DateTimeOffset EndPeriod { get; set; } = default!;
+        public string? ProcessingId { get; set; }
     }
 }

@@ -59,6 +59,11 @@ namespace Use_Case_Carte.Services
                 form.Add(new StringContent(request.StartPeriod.ToString("o")), "StartPeriod");
                 form.Add(new StringContent(request.EndPeriod.ToString("o")), "EndPeriod");
 
+                if (!string.IsNullOrWhiteSpace(request.ProcessingId))
+                {
+                    form.Add(new StringContent(request.ProcessingId), "ProcessingId");
+                }
+
                 async Task AddFileAsync(IBrowserFile file, string fieldName)
                 {
                     if (file == null)

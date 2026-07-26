@@ -39,7 +39,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "Le package 'Newtonsoft.Json' 9.0.1 présente une vulnérabilité de gravité élevé(e) connue, https://github.com/advisories/GHSA-5crp-9r3c-p9vr.",
+      "message": "Package 'Newtonsoft.Json' 9.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-5crp-9r3c-p9vr",
       "projectPath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Settings\\Settings.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\Valdes FEUTSEU\\Desktop\\MAFFO\\projet\\USECASECARTE\\API\\API\\Modules\\Settings\\Settings.csproj",
