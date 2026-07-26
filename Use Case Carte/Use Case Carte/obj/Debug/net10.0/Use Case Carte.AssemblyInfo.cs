@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Use_Case_Carte")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+82e5a19720f46b8c96a45394e9810909de3b9a04")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cf4607c756ff669f6a2295bcc76b59f9a35e78d7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Use_Case_Carte")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Use_Case_Carte")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
