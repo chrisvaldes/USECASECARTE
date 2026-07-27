@@ -126,7 +126,7 @@ var connectionStringSql = builder.Configuration.GetConnectionString("SqlServerCo
 ExcelPackage.License.SetNonCommercialPersonal("Ton Nom");
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionStringSql)
+    options.UseSqlServer(connectionStringSql, b => b.MigrationsAssembly("API"))
 );
 
 #endregion
