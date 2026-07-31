@@ -269,7 +269,7 @@ namespace API.Application.Services
 
                         await SendProgress(processingId, 25, "Traitement du fichier APPRINT...");
 
-                        // ÉTAPE 3 : Traitement APPRINT (25% -> 45%)
+                        // ÉTAPE 3 : Traitement APPRINT (25 -> 45)
                         clientPlusUneCarte = await _magProcessingHelper.callFuncAsync(
                             comptes,
                             reader,

@@ -7,7 +7,7 @@ namespace Use_Case_Carte.Components.Pages.Dashboard
 {
     public partial class Dashboard : ProtectedPageBase
     {
-        protected override string[] RequiredPermissions => new[] { "BKMVTI_CONSULTER" };
+        protected override string[] RequiredPermissions => new[] { "TYPEMAG", "CONSULTER_SYNTHESE", "BKMVTI" };
 
         [Inject]
         private NavigationManager Navigation { get; set; } = default!;

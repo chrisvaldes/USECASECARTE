@@ -108,6 +108,7 @@ public partial class Home : ComponentBase
                 }
             }
 
+            Console.WriteLine($" ============ permission : {permissions}");
             // === LOGIQUE DE REDIRECTION ===
 
             // 1. Si l'utilisateur a la permission "UTILISATEUR" → Gestion des utilisateurs
@@ -118,18 +119,14 @@ public partial class Home : ComponentBase
 
             // 2. Si l'utilisateur a la permission "TYPEMAG" ou "BKMVTI" → Dashboard
             if (permissions.Any(p => p.Equals("TYPEMAG", StringComparison.OrdinalIgnoreCase)
-                                  || p.Equals("BKMVTI", StringComparison.OrdinalIgnoreCase)))
+                                  || p.Equals("CONSULTER_SYNTHESE", StringComparison.OrdinalIgnoreCase)))
             {
-                return  Route.Route.Dashboard;
-            }
-
-            // 3. Si l'utilisateur a la permission "BKMVTI_CONSULTER" → Dashboard
-            if (permissions.Any(p => p.Equals("BKMVTI_CONSULTER", StringComparison.OrdinalIgnoreCase)))
-            {
+                Console.WriteLine($" ============ permission1 : {permissions}");
                 return  Route.Route.Dashboard;
             }
 
             // 4. Par défaut → Dashboard
+            Console.WriteLine($" ============ permission2 : {permissions}");
             return  Route.Route.Dashboard;
         }
         catch

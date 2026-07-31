@@ -115,7 +115,7 @@ namespace Use_Case_Carte.Services
  
 
                 if (result?.Success == true)
-                {
+                { 
                     await _storage.SetItemAsync("authToken", result.Token);
                     await _storage.SetItemAsync("refreshToken", result.RefreshToken);
                 }

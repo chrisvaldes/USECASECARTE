@@ -2,6 +2,17 @@
 @page "/MAG/roles"
 @rendermode @(new InteractiveServerRenderMode(prerender: false))
 
+<Toast />
+
+<ConfirmDialog @ref="_confirmDialog"
+               Title="Confirmer la suppression"
+               Message="@($"Êtes-vous sûr de vouloir supprimer le rôle « {_roleToDeleteName} » ? Cette action est irréversible.")"
+               ConfirmText="Supprimer"
+               CancelText="Annuler"
+               IsProcessing="@_isDeleting"
+               OnConfirm="OnDeleteConfirmed"
+               OnCancel="OnDeleteCancelled" />
+
 <div class="d-flex align-items-center justify-content-between page-header-breadcrumb flex-wrap gap-2">
 
     <SharedHeader PreviousPage="Gestion des rôles" CurrentPage="Liste des rôles" OnCancel="OnCancel" />

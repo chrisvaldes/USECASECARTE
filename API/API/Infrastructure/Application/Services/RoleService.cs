@@ -247,7 +247,7 @@ namespace Infrastructure.Application.Services
                     .Select(c => c.Value)
                     .ToList();
                 var permissions = permissionsAll
-                    .Where(p => p.ParentId != null && claims_value.Contains(p.Code))
+                    .Where(p => claims_value.Contains(p.Code))
                     .Select(p => p.Name)
                     .ToList();
                 rolePermissions.Add(

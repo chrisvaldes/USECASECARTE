@@ -4,13 +4,14 @@
     "\\API",
     "\\API\\API",
     "\\API\\API\\Modules",
-    "\\API\\API\\Modules\\Authorization",
-    "\\API\\API\\Modules\\Organigramme",
-    "\\API\\API\\Modules\\Settings",
     "\\API\\API\\Modules\\Shared",
     "\\Use Case Carte",
-    "\\Use Case Carte\\Use Case Carte"
+    "\\Use Case Carte\\Use Case Carte",
+    "\\Use Case Carte\\Use Case Carte\\Components",
+    "\\Use Case Carte\\Use Case Carte\\Components\\Pages",
+    "\\Use Case Carte\\Use Case Carte\\Components\\Skeletor",
+    "\\Use Case Carte\\Use Case Carte\\Services"
   ],
-  "SelectedNode": "\\Use Case Carte\\Use Case Carte",
+  "SelectedNode": "\\Use Case Carte\\Use Case Carte\\Services\\AuthService.cs",
   "PreviewInSolutionExplorer": false
 }
